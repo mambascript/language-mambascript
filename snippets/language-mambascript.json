@@ -137,7 +137,7 @@
         "body": "${1:results} = waitForAll [${2:promises}]"
       },
       "Consider (switch)": {
-        "prefix": "when",
+        "prefix": "consider",
         "body": "consider ${1:value}\n  when ${2:case} then ${3:# ...}\n  otherwise ${0:# ...}"
       },
       "Panic (throw)": {
