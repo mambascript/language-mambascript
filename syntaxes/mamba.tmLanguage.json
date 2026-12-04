@@ -184,11 +184,11 @@
 		}
 	  },
 	  {
-		"match": "(?x)\\b(?<![\\.\\$])(\n\t\t\t\t\tbreak|by|catch|continue|else|finally|for|forEvery|in|of|if|return|switch|\n\t\t\t\t\tthen|throw|try|unless|when|while|until|loop|do|(?<=for)\\s+own\n\t\t\t\t)(?!\\s*:)\\b",
+		"match": "(?x)\\b(?<![\\.\\$])(\n\t\t\t\t\tbreak|bail|by|catch|onFail|continue|keepGoing|else|otherwise|finally|regardless|for|forEvery|in|of|if|return|switch|whenever|\n\t\t\t\t\tthen|throw|panic|try|attempt|unless|when|while|until|loop|do|grab|from|share|(?<=for)\\s+own\n\t\t\t\t)(?!\\s*:)\\b",
 		"name": "keyword.control.mamba"
 	  },
 	  {
-		"match": "(?x)and=|or=|!|%|&|\\^|\\*|\\/|(\\-)?\\-(?!>)|\\+\\+|\\+|~|==|=(?!>)|!=|<=|>=|<<=|>>=|\n\t\t\t\t>>>=|<>|<|>|!|&&|\\.\\.(\\.)?|\\?|\\||\\|\\||\\:|\\*=|(?<!\\()/=|%=|\\+=|\\-=|&=|\n\t\t\t\t\\^=|\\b(?<![\\.\\$])(areYouA|instanceof|new|delete|thanos|typeof|and|also|or|is|isnt|not|super)(?!\\s*:)\\b",
+		"match": "(?x)and=|or=|!|%|&|\\^|\\*|\\/|(\\-)?\\-(?!>)|\\+\\+|\\+|~|==|=(?!>)|!=|<=|>=|<<=|>>=|\n\t\t\t\t>>>=|<>|<|>|!|&&|\\.\\.(\\.)?|\\?|\\||\\|\\||\\:|\\*=|(?<!\\()/=|%=|\\+=|\\-=|&=|\n\t\t\t\t\\^=|\\b(?<![\\.\\$])(areYouA|instanceof|new|make|delete|thanos|typeof|and|also|or|is|isnt|aint|not|super|waitForIt|waitForAll|exists|orElse|has)(?!\\s*:)\\b",
 		"name": "keyword.operator.mamba"
 	  },
 	  {
@@ -305,7 +305,7 @@
 		"name": "constant.language.boolean.false.mamba"
 	  },
 	  {
-		"match": "\\b(?<!\\.)null(?!\\s*[:=])\\b",
+		"match": "\\b(?<!\\.)(null|nothing|undefined|missing)(?!\\s*[:=])\\b",
 		"name": "constant.language.null.mamba"
 	  },
 	  {
@@ -391,7 +391,7 @@
 		"name": "entity.name.type.object.mamba"
 	  },
 	  {
-		"match": "\\b(present)\\b",
+		"match": "\\b(present|complain|_)\\b",
 		"name": "support.function.mamba"
 	  },
 	  {

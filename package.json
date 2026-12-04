@@ -2,11 +2,15 @@
   "name": "language-mambascript",
   "displayName": "language-mambascript",
   "description": "Language Support For MambaScript",
-  "version": "0.0.4",
+  "version": "0.1.0",
   "main": "index.js",
   "author": {
     "name": "Arthur Bernier Jr",
     "email": "arthurbernierjr@users.noreply.github.com"
+  },
+  "publisher": "Arthur Bernier Jr",
+  "repository": {
+    "url": "https://github.com/mambascript/language-mambascript"
   },
   "license": "MIT",
   "engines": {
