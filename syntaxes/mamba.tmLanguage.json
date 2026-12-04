@@ -184,7 +184,7 @@
 		}
 	  },
 	  {
-		"match": "(?x)\\b(?<![\\.\\$])(\n\t\t\t\t\tbreak|bail|by|catch|onFail|continue|keepGoing|else|otherwise|finally|regardless|for|forEvery|in|of|if|return|switch|whenever|\n\t\t\t\t\tthen|throw|panic|try|attempt|unless|when|while|until|loop|do|grab|from|share|(?<=for)\\s+own\n\t\t\t\t)(?!\\s*:)\\b",
+		"match": "(?x)\\b(?<![\\.\\$])(\n\t\t\t\t\tbreak|bail|by|catch|onFail|continue|keepGoing|else|otherwise|finally|regardless|for|forEvery|in|of|if|return|switch|consider|\n\t\t\t\t\tthen|throw|panic|try|attempt|unless|when|while|until|loop|do|grab|from|share|(?<=for)\\s+own\n\t\t\t\t)(?!\\s*:)\\b",
 		"name": "keyword.control.mamba"
 	  },
 	  {
