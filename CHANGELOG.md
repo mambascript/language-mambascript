@@ -1,14 +1,14 @@
-# Change Log
+# Changelog
 
-All notable changes to the "language-mambascript" extension will be documented in this file.
+## 2.0.0
 
-Check [Keep a Changelog](http://keepachangelog.com/) for recommendations on how to structure this file.
+- Use native MambaScript 2.0 vocabulary in all recommended snippets.
+- Register all 38 snippets in the VS Code snippet format while retaining existing prefixes.
+- Correct blueprint inheritance and construction highlighting, protect property names from builtin highlighting, and recognize primitive type names.
+- Replace incompatible indentation expressions with JavaScript-compatible rules and MambaScript comment folding markers.
+- Package only the declarative language assets and public documentation; remove the unused runtime entry point from the manifest.
+- Add real TextMate tokenization and strict dual-parser snippet checks.
 
-## [Unreleased]
-
-- Initial release
 ## 0.1.0
 
-- MambaScript 2.0 keywords: waitForIt, waitForAll, panic, attempt/onFail/regardless, complain,
-  otherwise, keepGoing/bail, consider, exists, orElse, aint, nothing/missing, has, grab/from, share, make.
-- Snippets for attempt, grab, share, waitForIt, waitForAll, consider, panic, make.
+- Initial language grammar and snippets.
