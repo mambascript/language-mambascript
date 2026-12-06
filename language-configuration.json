@@ -1,47 +1,106 @@
 {
-    "comments": {
-        // symbol used for single line comment. Remove this entry if your language does not support line comments
-        "lineComment": "#",
-        // symbols used for start and end a block comment. Remove this entry if your language does not support block comments
-        "blockComment": [ "###", "###" ]
+  "comments": {
+    "lineComment": "#",
+    "blockComment": [
+      "###",
+      "###"
+    ]
+  },
+  "brackets": [
+    [
+      "{",
+      "}"
+    ],
+    [
+      "[",
+      "]"
+    ],
+    [
+      "(",
+      ")"
+    ]
+  ],
+  "autoClosingPairs": [
+    [
+      "{",
+      "}"
+    ],
+    [
+      "[",
+      "]"
+    ],
+    [
+      "(",
+      ")"
+    ],
+    {
+      "open": "\"",
+      "close": "\"",
+      "notIn": [
+        "string",
+        "comment"
+      ]
     },
-    // symbols used as brackets
-    "brackets": [
-        ["{", "}"],
-        ["[", "]"],
-        ["(", ")"]
+    {
+      "open": "'",
+      "close": "'",
+      "notIn": [
+        "string",
+        "comment"
+      ]
+    },
+    {
+      "open": "`",
+      "close": "`",
+      "notIn": [
+        "string",
+        "comment"
+      ]
+    }
+  ],
+  "surroundingPairs": [
+    [
+      "{",
+      "}"
     ],
-    // symbols that are auto closed when typing
-    "autoClosingPairs": [
-        ["{", "}"],
-        ["[", "]"],
-        ["(", ")"],
-        ["\"", "\""],
-        ["'", "'"],
-        ["\"\"\"", "\"\"\""],
-        ["'''", "'''"],
-        ["`","`"]
+    [
+      "[",
+      "]"
     ],
-    // symbols that can be used to surround a selection
-    "surroundingPairs": [
-        ["{", "}"],
-        ["[", "]"],
-        ["(", ")"],
-        ["\"", "\""],
-        ["'", "'"],
-        ["\"\"\"", "\"\"\""],
-        ["'''", "'''"],
-        ["`","`"]
+    [
+      "(",
+      ")"
     ],
-    "folding": {
-        "markers": {
-          "start": "^\\s*//\\s*#?region\\b",
-          "end": "^\\s*//\\s*#?endregion\\b"
-        }
-      },
-      "wordPattern": "(-?\\d*\\.\\d\\w*)|([^\\`\\~\\!\\@\\#\\%\\^\\&\\*\\(\\)\\-\\=\\+\\[\\{\\]\\}\\\\\\|\\;\\:\\'\\\"\\,\\.\\<\\>\\/\\?\\s]+)",
-      "indentationRules": {
-        "increaseIndentPattern": "(?x)\n\t\t^\\s*\n\t\t(.*blueprint\n\t\t|[a-zA-Z\\$_](\\w|\\$|:|\\.)*\\s*(?=\\:(\\s*\\(.*\\))?\\s*((=|-)>\\s*$)) # function that is not one line\n\t\t|[a-zA-Z\\$_](\\w|\\$|\\.)*\\s*(:|=)\\s*((if|while)(?!.*?then)|for|$) # assignment using multiline if/while/for\n\t\t|(if|else|unless|while|when)\\b(?!.*?then)|for|forEvery|loop\\b\n\t\t|(try|finally|catch|((catch|switch)\\s+\\S.*))\\s*$\n\t\t|.*[-=]>\\s*$\n\t\t|.*[\\{\\[]\\s*$)",
-        "decreaseIndentPattern": "^\\s*(\\}|\\]|else|catch|finally)$"
-      }
+    [
+      "\"",
+      "\""
+    ],
+    [
+      "'",
+      "'"
+    ],
+    [
+      "\"\"\"",
+      "\"\"\""
+    ],
+    [
+      "'''",
+      "'''"
+    ],
+    [
+      "`",
+      "`"
+    ]
+  ],
+  "folding": {
+    "markers": {
+      "start": "^\\s*#\\s*region\\b",
+      "end": "^\\s*#\\s*endregion\\b"
+    }
+  },
+  "wordPattern": "(-?\\d*\\.\\d\\w*)|([^\\s`~!@#%^&*()\\-=+\\[\\]{}\\\\|;:\\x27\",.<>/?]+)",
+  "indentationRules": {
+    "increaseIndentPattern": "^\\s*(?:(?:blueprint|struct|module)\\b.*|(?:if|unless|otherwise|forEvery|while|until|when|consider|onFail|attempt|regardless|loop)\\b(?![^#]*\\bthen\\b)[^#]*|.*(?:->|=>|[\\[{])\\s*)(?:#.*)?$",
+    "decreaseIndentPattern": "^\\s*(?:[}\\]]|otherwise\\b|onFail\\b|regardless\\b)"
+  }
 }

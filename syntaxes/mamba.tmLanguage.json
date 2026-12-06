@@ -9,6 +9,8 @@
 	"foldingStartMarker": "^\\s*blueprint\\s+\\S.*$|.*(->|=>)\\s*$|.*[\\[{]\\s*$",
 	"foldingStopMarker": "^\\s*$|^\\s*[}\\]]\\s*$",
 	"patterns": [
+	  {"match": "\\b(?<![.$@])(implements|inheritsFrom)(?!\\s*:)\\b", "name": "keyword.control.inheritance.mamba"},
+	  {"match": "(?<![.$@])\\b(Any|Int|Float|Void|Null|Undefined)\\b", "name": "support.type.mamba"},
 	  {
 		"captures": {
 		  "1": {
@@ -55,7 +57,7 @@
 			"name": "entity.name.type.instance.mamba"
 		  }
 		},
-		"match": "(new)\\s+(((blueprint)(\\s+(\\w+(?:\\.\\w*)*))?)|(\\w+(?:\\.\\w*)*))",
+		"match": "\\b(?<![.$@])(make)\\s+(((blueprint)(\\s+(\\w+(?:\\.\\w*)*))?)|(\\w+(?:\\.\\w*)*))",
 		"name": "meta.class.instance.constructor"
 	  },
 	  {
@@ -339,7 +341,7 @@
 			"name": "entity.other.inherited-class.mamba"
 		  }
 		},
-		"match": "(?<=\\s|^|\\[|\\()(blueprint)\\s+(iheritsFrom)\\s+(@?[a-zA-Z\\$\\._][\\w\\.]*)",
+		"match": "(?<=\\s|^|\\[|\\()(blueprint)\\s+(inheritsFrom)\\s+(@?[a-zA-Z\\$\\._][\\w\\.]*)",
 		"name": "meta.class.mamba"
 	  },
 	  {
@@ -391,7 +393,7 @@
 		"name": "entity.name.type.object.mamba"
 	  },
 	  {
-		"match": "\\b(present|complain|_)\\b",
+		"match": "\\b(?<![.$@])(present|complain|_)(?!\\s*:)\\b",
 		"name": "support.function.mamba"
 	  },
 	  {

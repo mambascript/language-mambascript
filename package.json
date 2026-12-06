@@ -1,44 +1,82 @@
 {
   "name": "language-mambascript",
-  "displayName": "language-mambascript",
-  "description": "Language Support For MambaScript",
-  "version": "0.1.0",
-  "main": "index.js",
+  "displayName": "MambaScript 2.0",
+  "description": "MambaScript 2.0 syntax highlighting, indentation, and native-language snippets for VS Code.",
+  "version": "2.0.0",
   "author": {
     "name": "Arthur Bernier Jr"
   },
-  "publisher": "Arthur Bernier Jr",
+  "publisher": "ArthurBernierJr",
   "repository": {
-    "url": "https://github.com/mambascript/language-mambascript"
+    "url": "https://github.com/mambascript/language-mambascript",
+    "type": "git"
   },
   "license": "MIT",
   "engines": {
     "vscode": "^1.75.0"
   },
   "categories": [
-    "Programming Languages"
+    "Programming Languages",
+    "Snippets"
   ],
   "contributes": {
-    "languages": [{
-      "id": "mamba",
-      "aliases": ["MambaScript", "mamba"],
-      "extensions": [".mamba",".kofu"],
-      "configuration": "./language-configuration.json",
-      "icon": {
-        "light": "./snippets/icon.png",
-        "dark": "./snippets/icon.png"
+    "languages": [
+      {
+        "id": "mamba",
+        "aliases": [
+          "MambaScript",
+          "mamba"
+        ],
+        "extensions": [
+          ".mamba",
+          ".kofu"
+        ],
+        "configuration": "./language-configuration.json",
+        "icon": {
+          "light": "./snippets/icon.png",
+          "dark": "./snippets/icon.png"
+        }
       }
-    }],
-    "grammars": [{
-      "language": "mamba",
-      "scopeName": "source.mamba",
-      "path": "./syntaxes/mamba.tmLanguage.json"
-    }],
+    ],
+    "grammars": [
+      {
+        "language": "mamba",
+        "scopeName": "source.mamba",
+        "path": "./syntaxes/mamba.tmLanguage.json"
+      }
+    ],
     "snippets": [
-			{
-				"language": "mamba",
-				"path": "./snippets/language-mambascript.json"
-			}
-		]
-  }
+      {
+        "language": "mamba",
+        "path": "./snippets/language-mambascript.json"
+      }
+    ]
+  },
+  "devDependencies": {
+    "@vscode/vsce": "4.1.1",
+    "vscode-oniguruma": "2.0.1",
+    "vscode-textmate": "9.4.1"
+  },
+  "homepage": "https://mambascript.org",
+  "bugs": {
+    "url": "https://github.com/mambascript/language-mambascript/issues"
+  },
+  "keywords": [
+    "mambascript",
+    "mamba",
+    "syntax",
+    "snippets"
+  ],
+  "scripts": {
+    "test": "node test/extension.test.cjs",
+    "test:compiler": "node test/compiler-check.cjs",
+    "package": "vsce package --no-dependencies",
+    "vscode:prepublish": "npm test"
+  },
+  "overrides": {
+    "@vscode/vsce": {
+      "minimatch": "11.0.10"
+    }
+  },
+  "icon": "snippets/icon.png"
 }
