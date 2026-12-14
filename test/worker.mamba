@@ -1,0 +1,23 @@
+# Test the built worker with real language input, including errors.
+grab {Worker} from 'node:worker_threads'
+grab path from 'node:path'
+grab assert from 'node:assert/strict'
+
+# check runs the command's worker. Example    check 'present 7' yields JS.
+check = (source) -> make Promise (resolve, reject) ->
+  workerData = {source, filename: 'buffer.mamba'}
+  worker = make Worker path.resolve('dist/check.js'), {workerData}
+  worker.once 'error', reject
+  worker.once 'message', resolve
+
+# verify proves one file cannot reuse another file's diagnostics.
+# Example    After a type mismatch, a clean program has no issues.
+verify = ->
+  assert.equal (waitForIt check 'if )').issues[0].code, 'MS1023'
+  assert.equal (waitForIt check "count :: Number = 'three'").issues[0].code, 'MS2001'
+  clean = waitForIt check 'present 7'
+  assert.equal clean.issues.length, 0
+  assert.match clean.output, /present\(7\)/
+  present 'Verified syntax, type diagnostics and preview.'
+
+verify()

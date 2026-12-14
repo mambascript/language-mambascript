@@ -1,155 +1,302 @@
 {
   "Array Comprehension": {
     "prefix": "fora",
-    "body": "forEvery ${1:name} in ${2:array}\n  ${0:nothing}"
+    "body": "forEvery ${1:name} in ${2:array}\n  ${0:nothing}",
+    "description": "Iterate over an array. Use forwhen to filter and call a function."
   },
   "Function (bound)": {
     "prefix": "bfun",
-    "body": "(${1:args}) =>\n  ${0:nothing}"
+    "body": "(${1:args}) =>\n  ${0:nothing}",
+    "description": "Keep the surrounding receiver in an event callback."
   },
   "Class": {
     "prefix": "cla",
-    "body": "blueprint ${1:ClassName}${2: inheritsFrom ${3:Ancestor}}\n\n  ${4:constructor: (${5:args}) ->\n    ${6:nothing}}\n  $7"
+    "body": "blueprint ${1:ClassName}${2: inheritsFrom ${3:Ancestor}}\n\n  ${4:constructor: (${5:args}) ->\n    ${6:nothing}}\n  $7",
+    "description": "Define a blueprint with an optional parent and constructor."
   },
   "Blueprint": {
     "prefix": "blu",
-    "body": "blueprint ${1:ClassName}${2: inheritsFrom ${3:Ancestor}}\n\n  ${4:constructor: (${5:args}) ->\n    ${6:nothing}}\n  $7"
+    "body": "blueprint ${1:ClassName}${2: inheritsFrom ${3:Ancestor}}\n\n  ${4:constructor: (${5:args}) ->\n    ${6:nothing}}\n  $7",
+    "description": "Define a blueprint with an optional parent and constructor."
   },
   "Else if": {
     "prefix": "elif",
-    "body": "otherwise if ${1:condition}\n  ${0:nothing}"
+    "body": "otherwise if ${1:condition}\n  ${0:nothing}",
+    "description": "Continue an if block with a second condition."
   },
   "Function": {
     "prefix": "fun",
-    "body": "(${1:args}) ->\n  ${0:nothing}\n\n"
+    "body": "(${1:args}) ->\n  ${0:nothing}\n\n",
+    "description": "Create a function. Its last expression supplies the result."
   },
   "If .. Else": {
     "prefix": "ife",
-    "body": "if ${1:condition}\n  ${2:nothing}\notherwise\n  ${3:nothing}"
+    "body": "if ${1:condition}\n  ${2:nothing}\notherwise\n  ${3:nothing}",
+    "description": "Run one of two indented branches."
   },
   "If": {
     "prefix": "if",
-    "body": "if ${1:condition}\n  ${0:nothing}"
+    "body": "if ${1:condition}\n  ${0:nothing}",
+    "description": "Introduce a block that runs when a condition holds."
   },
   "Object comprehension": {
     "prefix": "foro",
-    "body": "forEvery ${1:key}, ${2:value} of ${3:Object}\n  ${0:nothing}"
+    "body": "forEvery ${1:key}, ${2:value} of ${3:Object}\n  ${0:nothing}",
+    "description": "Read a key and its value from an object."
   },
   "Range comprehension (exclusive)": {
     "prefix": "forrex",
-    "body": "forEvery ${1:name} in [${2:start}...${3:finish}]${4: by ${5:step}}\n  ${0:nothing}"
+    "body": "forEvery ${1:name} in [${2:start}...${3:finish}]${4: by ${5:step}}\n  ${0:nothing}",
+    "description": "Stop before the final value. Choose a nonzero step."
   },
   "Range comprehension (inclusive)": {
     "prefix": "forr",
-    "body": "forEvery ${1:name} in [${2:start}..${3:finish}]${4: by ${5:step}}\n  ${0:nothing}"
+    "body": "forEvery ${1:name} in [${2:start}..${3:finish}]${4: by ${5:step}}\n  ${0:nothing}",
+    "description": "Include the final value when the step reaches it."
   },
   "Switch": {
     "prefix": "swi",
-    "body": "consider ${1:object}\n  when ${2:value}\n    ${0:nothing}"
+    "body": "consider ${1:object}\n  when ${2:value}\n    ${0:nothing}",
+    "description": "Select a branch by value. Try match for a fallback."
   },
   "Ternary If": {
     "prefix": "ifte",
-    "body": "if ${1:condition} then ${2:value} otherwise ${3:other}"
+    "body": "if ${1:condition} then ${2:value} otherwise ${3:other}",
+    "description": "Choose a value with if, then and otherwise."
   },
   "Try .. Catch": {
     "prefix": "try",
-    "body": "attempt\n  ${1:work()}\nonFail ${2:err}\n  ${3:complain err.message}"
+    "body": "attempt\n  ${1:work()}\nonFail ${2:err}\n  complain $2.message$0",
+    "description": "Handle an operation that can fail."
   },
   "Unless": {
     "prefix": "unl",
-    "body": "${1:action} unless ${2:condition}"
+    "body": "${1:action} unless ${2:condition}",
+    "description": "Perform one action when the condition is false."
   },
   "Subheader": {
     "prefix": "/3",
-    "body": "# $1\n# -------------------------\n$0"
+    "body": "# $1\n# -------------------------\n$0",
+    "description": "Label a section with a two-line comment."
   },
   "log": {
     "prefix": "log",
-    "body": "present ${1:message}"
+    "body": "present ${1:message}",
+    "description": "Show a value with present."
   },
   "warn": {
     "prefix": "warn",
-    "body": "complain ${1:message}"
+    "body": "complain ${1:message}",
+    "description": "Send a warning with complain."
   },
   "error": {
     "prefix": "error",
-    "body": "complain ${1:err.message}"
+    "body": "complain ${1:err.message}",
+    "description": "Report the message from a caught error."
   },
   "require": {
     "prefix": "req",
-    "body": "grab ${1:sys} from \"${2:${1:sys}}\"$0"
+    "body": "grab ${1:fs} from \"node:${2:fs}\"$0",
+    "description": "Load a module with grab."
   },
   "Describe block": {
     "prefix": "de",
-    "body": "describe \"${1:description}\", ->\n  ${2:body}"
+    "body": "describe \"${1:description}\", ->\n  ${2:body}",
+    "description": "Group tests in a test runner with describe."
   },
   "It block": {
     "prefix": "i",
-    "body": "it \"${1:description}\", ->\n  ${2:nothing}"
+    "body": "it \"${1:description}\", ->\n  ${2:nothing}",
+    "description": "Describe one result in a test runner with it."
   },
   "Before each": {
     "prefix": "be",
-    "body": "beforeEach ->\n  ${1:nothing}"
+    "body": "beforeEach ->\n  ${1:nothing}",
+    "description": "Prepare a fresh fixture before each test."
   },
   "After each": {
     "prefix": "af",
-    "body": "afterEach ->\n  ${1:nothing}"
+    "body": "afterEach ->\n  ${1:nothing}",
+    "description": "Clean up resources after each test."
   },
   "Expectation": {
     "prefix": "ex",
-    "body": "expect(${1:value}).${2:toBe} ${3:expected}"
+    "body": "expect(${1:value}).${2:toBe} ${3:expected}",
+    "description": "Compare a result against an expected value in Jest."
   },
   "Range array": {
     "prefix": "ra",
-    "body": "[[${1:1}, ${2:2}], [${3:3}, ${4:4}]]"
+    "body": "[[${1:1}, ${2:2}], [${3:3}, ${4:4}]]",
+    "description": "Define a pair of coordinates for a range."
   },
   "Point array": {
     "prefix": "pt",
-    "body": "[${1:1}, ${2:2}]"
+    "body": "[${1:1}, ${2:2}]",
+    "description": "Define a two-dimensional point."
   },
   "Key-value pair": {
     "prefix": ":",
-    "body": "${1:\"${2:key}\"}: ${3:value}"
+    "body": "${1:\"${2:key}\"}: ${3:value}",
+    "description": "Add a field inside an indented record."
   },
   "Create Jasmine spy": {
     "prefix": "spy",
-    "body": "jasmine.createSpy(\"${1:description}\")$2"
+    "body": "jasmine.createSpy(\"${1:description}\")$2",
+    "description": "Make a test double inside a Jasmine test."
   },
   "Attempt / onFail / regardless": {
     "prefix": "att",
-    "body": "attempt\n  ${1:nothing}\nonFail ${2:err}\n  ${3:nothing}\nregardless\n  ${0:nothing}"
+    "body": "attempt\n  ${1:nothing}\nonFail ${2:err}\n  ${3:nothing}\nregardless\n  ${0:nothing}",
+    "description": "Handle a failure and always run a final step."
   },
   "Grab (import)": {
     "prefix": "grab",
-    "body": "grab ${1:name} from '${2:module}'"
+    "body": "grab ${1:name} from '${2:module}'",
+    "description": "Import a binding from a module."
   },
   "Share (export)": {
     "prefix": "share",
-    "body": "share {${1:name}}"
+    "body": "share {${1:name}}",
+    "description": "Export a name already defined in this file."
   },
   "waitForIt (await)": {
     "prefix": "wait",
-    "body": "${1:result} = waitForIt ${2:promise}"
+    "body": "${1:result} = waitForIt ${2:promise}",
+    "description": "Wait for a single asynchronous result."
   },
   "waitForAll (Promise.all)": {
     "prefix": "waitall",
-    "body": "${1:results} = waitForAll [${2:promises}]"
+    "body": "${1:results} = waitForAll [${2:promises}]",
+    "description": "Wait for all promises, preserving their input order."
   },
   "Consider (switch)": {
     "prefix": "consider",
-    "body": "consider ${1:value}\n  when ${2:matchValue} then ${3:nothing}\n  otherwise ${0:nothing}"
+    "body": "consider ${1:value}\n  when ${2:matchValue} then ${3:nothing}\n  otherwise ${0:nothing}",
+    "description": "Select a matching case or a fallback."
   },
   "Panic (throw)": {
     "prefix": "panic",
-    "body": "panic '${1:message}'"
+    "body": "panic make Error '${1:message}'",
+    "description": "Signal a failed operation with a named error."
   },
   "Make (new)": {
     "prefix": "make",
-    "body": "${1:instance} = make ${2:Blueprint} ${3:args}"
+    "body": "${1:instance} = make ${2:Blueprint} ${3:args}",
+    "description": "Build an instance from a blueprint."
   },
   "Interpolated Code": {
     "prefix": "#",
     "body": "#{${1:value}}$0",
-    "description": "Insert inside a double-quoted string; interpolation is not valid in a comment."
+    "description": "Embed a value inside a double-quoted string."
+  },
+  "Typed value": {
+    "prefix": "typed",
+    "description": "Change a number without breaking its integer contract. Output → 3.",
+    "body": "${1:quantity} :: Int = ${2:3}\npresent $1$0"
+  },
+  "Typed function": {
+    "prefix": "typedfn",
+    "description": "Change the argument and study the declared result. Output → 12.",
+    "body": "${1:double} = (${2:units} :: Int) :: Int -> $2 * ${3:2}\npresent $1 ${4:6}$0"
+  },
+  "Typed list": {
+    "prefix": "typedlist",
+    "description": "Use an array annotation to catch mixed values. Output → Ari, Jo.",
+    "body": "${1:names} :: String[] = ['${2:Ari}', '${3:Jo}']\npresent $1.join ', '$0"
+  },
+  "Filtered loop with a named function": {
+    "prefix": "forwhen",
+    "description": "Skip one item using isnt and pass each match to a function. Output → tea / juice.",
+    "body": "${1:foods} :: String[] = ['tea', '${4:coffee}', 'juice']\n${2:printFood} = (${3:food} :: String) -> present $3\n$2 $3 forEvery $3 in $1 when $3 isnt 'coffee'$0"
+  },
+  "Unless guard": {
+    "prefix": "unless",
+    "description": "Choose the negative case first. Try changing yes to no. Output → Wait.",
+    "body": "${1:soldOut} = ${2:yes}\nunless $1 then present '${3:Ready}' otherwise present '${4:Wait}'$0"
+  },
+  "Conditional value": {
+    "prefix": "choose",
+    "description": "Choose a value and print it once. Try the exact threshold. Output → Gold.",
+    "body": "${1:points} :: Int = ${2:8}\n${3:badge} = if $1 >= 8 then '${4:Gold}' otherwise '${5:Silver}'\npresent $3$0"
+  },
+  "Consider with a fallback": {
+    "prefix": "match",
+    "description": "Change the input to a value outside the known cases. Output → Ship.",
+    "body": "${1:status} = '${2:paid}'\nconsider $1\n  when 'paid' then present '${3:Ship}'\n  when 'draft' then present '${4:Edit}'\n  otherwise present '${5:Review}'$0"
+  },
+  "Recover from a failed check": {
+    "prefix": "recover",
+    "description": "Use a named error, handle it and always run the final step. Output → No stock / Done.",
+    "body": "${1:count} :: Int = ${2:-1}\nattempt\n  panic make Error '${3:No stock}' unless $1 > 0\n  present $1\nonFail ${4:problem}\n  present $4.message\nregardless\n  present '${5:Done}'$0"
+  },
+  "Map a list": {
+    "prefix": "msmap",
+    "description": "Transform each element with a named function. Output → 400, 200, 400.",
+    "body": "${1:prices} :: Int[] = [${2:4, 2, 4}]\n${3:toCents} = (${4:price} :: Int) -> $4 * ${5:100}\n${6:cents} = _.map $1, $3\npresent $6.join ', '$0"
+  },
+  "Filter a list": {
+    "prefix": "msfilter",
+    "description": "Keep scores matching the rule and leave the input unchanged. Output → 7, 9.",
+    "body": "${1:scores} :: Int[] = [${2:3, 7, 9}]\n${3:passes} = (${4:score} :: Int) -> $4 >= 7\n${5:passing} = _.filter $1, $3\npresent $5.join ', '$0"
+  },
+  "Reduce a list": {
+    "prefix": "msreduce",
+    "description": "Sum from zero. Try an empty input to check the starting value. Output → 19.",
+    "body": "${1:prices} :: Int[] = [${2:3, 7, 9}]\n${3:add} = (${4:total}, ${5:price}) -> $4 + $5\npresent _.reduce $1, $3, ${6:0}$0"
+  },
+  "Find a match safely": {
+    "prefix": "msfind",
+    "description": "Handle a search with no match. Change 8 to 90. Output → 9.",
+    "body": "${1:scores} :: Int[] = [${2:3, 7, 9}]\n${3:passes} = (${4:score} :: Int) -> $4 >= ${5:8}\n${6:result} = _.find $1, $3\npresent $6 orElse 'No match'$0"
+  },
+  "Group by a key": {
+    "prefix": "msgroup",
+    "description": "Group names by their first letter and read a single group. Output → Ari, Ayo.",
+    "body": "${1:guests} = ['Ari', 'Jo', 'Ayo']\n${2:initial} = (${3:name}) -> $3[0]\n${4:groups} = _.groupBy $1, $2\npresent $4.A.join ', '$0"
+  },
+  "Count by a key": {
+    "prefix": "mscount",
+    "description": "Count records with the same category. Output → 2.",
+    "body": "${1:orders} = ['tea', 'coffee', 'tea']\n${2:drink} = (${3:order}) -> $3\n${4:totals} = _.countBy $1, $2\npresent $4.tea$0"
+  },
+  "Sort by a rule": {
+    "prefix": "mssort",
+    "description": "Sort names by length, starting with the shortest. Output → Jo, Ari, Dana.",
+    "body": "${1:names} = ['Ari', 'Jo', 'Dana']\n${2:sizeOf} = (${3:name}) -> $3.length\n${4:sorted} = _.sortBy $1, $2\npresent $4.join ', '$0"
+  },
+  "Check any item": {
+    "prefix": "mssome",
+    "description": "Check if at least one item qualifies. Output → true.",
+    "body": "${1:counts} = [${2:2, 0, 4}]\n${3:isEmpty} = (${4:count}) -> $4 is 0\npresent _.some $1, $3$0"
+  },
+  "Check every item": {
+    "prefix": "msevery",
+    "description": "Require all items to qualify. Output → false.",
+    "body": "${1:counts} = [${2:2, 0, 4}]\n${3:inStock} = (${4:count}) -> $4 > 0\npresent _.every $1, $3$0"
+  },
+  "Clone nested data": {
+    "prefix": "msclone",
+    "description": "Edit a nested value in a deep copy and compare it with the original. Output → tea coffee.",
+    "body": "${1:cart} =\n  ${2:items}: ['${3:tea}']\n${4:draft} = _.cloneDeep $1\n$4.$2[0] = '${5:coffee}'\npresent $1.$2[0], $4.$2[0]$0"
+  },
+  "Unpack a record": {
+    "prefix": "unpack",
+    "description": "Extract named fields and preserve the standard library namespace. Output → 3 tea.",
+    "body": "${1:order} =\n  ${2:drink}: '${3:tea}'\n  ${4:quantity}: ${5:3}\n{$2, $4} = $1\npresent $4, $2$0"
+  },
+  "Blueprint with an instance": {
+    "prefix": "instance",
+    "description": "Create an instance and call a method that reads its own state. Output → Order 7.",
+    "body": "blueprint ${1:Ticket}\n  constructor: (@${2:number}) ->\n  ${3:label}: -> \"Order #{@$2}\"\n\n${4:ticket} = make $1 ${5:7}\npresent $4.$3()$0"
+  },
+  "String interpolation": {
+    "prefix": "greet",
+    "description": "Insert a variable into a double-quoted message. Output → Welcome, Ari!.",
+    "body": "${1:name} :: String = '${2:Ari}'\npresent \"Welcome, #{$1}!\"$0"
+  },
+  "Default a missing value": {
+    "prefix": "fallback",
+    "description": "Try zero and compare it with a missing value. Output → 4.",
+    "body": "${1:quantity} = ${2:missing}\npresent $1 orElse ${3:4}$0"
   }
 }

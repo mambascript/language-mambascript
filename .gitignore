@@ -39,3 +39,5 @@ GROK.md
 review-output/
 playwright-report/
 test-results/
+
+dist/

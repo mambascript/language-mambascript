@@ -24,3 +24,5 @@ for (const [name, snippet] of Object.entries(snippets)) {
 let examples = 0;
 for (const match of fs.readFileSync(path.join(root, 'README.md'), 'utf8').matchAll(/^```mamba\n([\s\S]*?)^```/gm)) { check(match[1], 'README'); examples++; }
 console.log(`${Object.keys(snippets).length} contextual snippet expansions and ${examples} README examples: strict fast/PEG parity passed.`);
+compiler.register();
+require('./recipes.mamba')(compiler);

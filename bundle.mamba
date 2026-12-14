@@ -1,0 +1,13 @@
+# Package a fixed compiler with the extension so an open folder cannot
+# replace its checker. Run from the extension root after compiling src.
+grab fs from 'node:fs'
+grab path from 'node:path'
+
+# bundleCompiler includes the compiler's dependencies and license notices.
+# Example    npm run build creates dist/compiler/lib/light-module.js.
+bundleCompiler = ->
+  base = path.dirname require.resolve 'mambascript/package.json'
+  forEvery name in ['lib', 'utils', 'vendor', 'package.json', 'LICENSE', 'esm.js']
+    fs.cpSync path.join(base, name), path.join('dist/compiler', name), {recursive: yes}
+
+bundleCompiler()

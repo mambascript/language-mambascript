@@ -1,0 +1,55 @@
+# Exercise the defaults people see in Insert Snippet, including what each program prints.
+# The compiler-check runner loads this module with the same compiler used for parity.
+grab assert from 'node:assert/strict'
+grab vm from 'node:vm'
+grab {expand} from './snippet-utils.cjs'
+grab snippets from '../snippets/language-mambascript.json'
+grab expected from './outputs.json'
+
+# verifyRecipes(compiler)
+# Run a snippet in an empty context with its own console and the installed standard
+# library. A successful parse alone misses bad library names and unbound variables.
+# Example    verifyRecipes compiler
+verifyRecipes = (compiler) ->
+  recipes = make Map()
+  forEvery snippet in Object.values snippets
+    assert.ok snippet.description?.trim(), snippet.prefix
+    assert.ok not recipes.has(snippet.prefix), "Duplicate prefix #{snippet.prefix}"
+    recipes.set snippet.prefix, snippet
+  # run('msfilter') captures "7, 9". A custom source lets the same check cover an edit.
+  run = (prefix, source = expand recipes.get(prefix).body) ->
+    js = compiler.cs2js source, {bare: yes, typeCheck: 'error'}
+    lines = []
+    capture = (values...) -> lines.push values.join ' '
+    load = (name) ->
+      assert.equal name, 'mambascript/stdlib'
+      compiler.stdlib
+    vm.runInNewContext js, {console: {log: capture}, require: load}, {timeout: 1000}
+    lines.join '\n'
+
+  # Rendered help must match the console output. Check every line in order.
+  forEvery prefix, output of expected
+    snippet = recipes.get prefix
+    assert.ok snippet?, "Missing example #{prefix}"
+    assert.ok snippet.description.includes(output.replace /\n/g, ' / '), prefix
+    assert.equal run(prefix), output, prefix
+
+  # Practice edits exercise the other branch, the zero case and the empty list.
+  # Example    changing 8 to 90 in msfind must show the fallback.
+  edits = [
+    ['forwhen', "isnt 'coffee'", "isnt 'tea'", 'coffee\njuice']
+    ['unless', 'yes', 'no', 'Ready']
+    ['choose', '= 8', '= 7', 'Silver']
+    ['match', "'paid'", "'unknown'", 'Review']
+    ['recover', '-1', '2', '2\nDone']
+    ['msreduce', '3, 7, 9', '', '0']
+    ['msfind', '>= 8', '>= 90', 'No match']
+    ['fallback', 'missing', '0', '0']
+  ]
+  forEvery [prefix, needle, replacement, output] in edits
+    source = expand recipes.get(prefix).body
+    assert.ok source.includes(needle), prefix
+    assert.equal run(prefix, source.replace(needle, replacement)), output, prefix
+  present "#{Object.keys(expected).length} runnable recipes and #{edits.length} practice edits passed."
+
+module.exports = verifyRecipes

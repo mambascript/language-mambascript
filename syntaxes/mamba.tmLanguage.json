@@ -9,8 +9,22 @@
 	"foldingStartMarker": "^\\s*blueprint\\s+\\S.*$|.*(->|=>)\\s*$|.*[\\[{]\\s*$",
 	"foldingStopMarker": "^\\s*$|^\\s*[}\\]]\\s*$",
 	"patterns": [
+	  {
+		"comment": "A reserved name cannot be the target of a bare assignment. A record property may use the same spelling.",
+		"match": "(?<![.$@])\\b(share|missing)\\b(?=\\s*=(?![=>]))",
+		"name": "invalid.illegal.binding.mamba"
+	  },
+	  {
+		"comment": "Keep the _ namespace and its collection functions separate from array methods.",
+		"match": "(?<![.$@])\\b(_)\\.(map|groupBy|countBy|sortBy|cloneDeep|find|filter|reduce|some|every|reject|clone)\\b",
+		"captures": {
+		  "1": {"name": "support.function.mamba"},
+		  "2": {"name": "support.function.stdlib.mamba"}
+		}
+	  },
+	  {"match": "::", "name": "punctuation.separator.type.mamba"},
 	  {"match": "\\b(?<![.$@])(implements|inheritsFrom)(?!\\s*:)\\b", "name": "keyword.control.inheritance.mamba"},
-	  {"match": "(?<![.$@])\\b(Any|Int|Float|Void|Null|Undefined)\\b", "name": "support.type.mamba"},
+	  {"match": "(?<![.$@])\\b(Any|Int|Float|Void|Null|Undefined|String|Boolean|Number)\\b", "name": "support.type.mamba"},
 	  {
 		"captures": {
 		  "1": {
@@ -20,8 +34,8 @@
 			"name": "storage.type.function.mamba"
 		  }
 		},
-		"comment": "match stuff like: a -> … ",
-		"match": "(\\([^()]*?\\))\\s*([=-]>)",
+		"comment": "Keep simple function parameters together. Let typed parameters use the individual type rules.",
+		"match": "(\\([^():]*?\\))\\s*([=-]>)",
 		"name": "meta.inline.function.mamba"
 	  },
 	  {

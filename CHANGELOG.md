@@ -1,5 +1,14 @@
 # Changelog
 
+## 2.0.2
+
+- Check the active buffer and preview JavaScript with the bundled compiler.
+
+- Add 22 runnable examples with editable fields and expected output. Keep all 38 previous prefixes and add explanations for each.
+- Recognize type separators, typed parameters, standard library functions and invalid assignments to `share` and `missing`.
+- Indent records after an assignment. Keep single-line loops and conditionals at the current level.
+- Verify the generated code, console output and practice edits before packaging.
+
 ## 2.0.0
 
 - Use native MambaScript 2.0 vocabulary in all recommended snippets.

@@ -100,7 +100,7 @@
   },
   "wordPattern": "(-?\\d*\\.\\d\\w*)|([^\\s`~!@#%^&*()\\-=+\\[\\]{}\\\\|;:\\x27\",.<>/?]+)",
   "indentationRules": {
-    "increaseIndentPattern": "^\\s*(?:(?:blueprint|struct|module)\\b.*|(?:if|unless|otherwise|forEvery|while|until|when|consider|onFail|attempt|regardless|loop)\\b(?![^#]*\\bthen\\b)[^#]*|.*(?:->|=>|[\\[{])\\s*)(?:#.*)?$",
+    "increaseIndentPattern": "^\\s*(?:(?:blueprint|struct|module)\\b.*|(?:if|unless|otherwise|forEvery|while|until|when|consider|onFail|attempt|regardless|loop)\\b(?![^#]*\\bthen\\b)[^#]*|.*(?:->|=>|(?<![=!<>])=|[\\[{])\\s*)(?:#.*)?$",
     "decreaseIndentPattern": "^\\s*(?:[}\\]]|otherwise\\b|onFail\\b|regardless\\b)"
   }
 }

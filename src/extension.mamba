@@ -1,0 +1,74 @@
+# MambaScript editor commands. Send a snapshot to a separate compiler
+# thread and use its diagnostics only while that exact buffer is current.
+grab vscode from 'vscode'
+grab {Worker} from 'node:worker_threads'
+grab path from 'node:path'
+
+# marker converts one-based compiler locations into editor ranges.
+# Example    line 1, column 4 highlights the fourth character.
+marker = (issue) ->
+  row = issue.line - 1
+  start = issue.column - 1
+  span = make vscode.Range row, start, row, Math.max(start + 1, issue.endColumn - 1)
+  message = [issue.headline, issue.why, issue.fix].filter(Boolean).join '\n'
+  severity = if issue.kind is 'Warning' then vscode.DiagnosticSeverity.Warning otherwise vscode.DiagnosticSeverity.Error
+  entry = make vscode.Diagnostic span, message, severity
+  entry.code = issue.code
+  entry.source = 'MambaScript'
+  entry
+
+# activate owns all commands, diagnostics and workers for this editor.
+# Example    Check Current File reports type errors on an unsaved edit.
+activate = (context) ->
+  problems = vscode.languages.createDiagnosticCollection 'MambaScript'
+  jobs = make Map
+  # stop cancels work when an edit invalidates its results.
+  # Example    Closing a file clears its Problems entries.
+  stop = (doc) ->
+    job = jobs.get doc
+    if job exists
+      clearTimeout job.timer
+      jobs.delete doc
+      job.worker.terminate()
+    problems.delete doc.uri
+
+  # run handles both commands. Example    Preview opens a side-by-side
+  # comparison source in a separate unsaved JavaScript buffer.
+  run = (preview) ->
+    editor = vscode.window.activeTextEditor
+    unless editor exists and editor.document.languageId is 'mamba'
+      return vscode.window.showInformationMessage 'Open a MambaScript file first.'
+    doc = editor.document
+    stop doc
+    workerData = {source: doc.getText(), filename: doc.fileName}
+    worker = make Worker path.join(__dirname, 'check.js'), {workerData}
+    # fail removes only this request. Example    A delayed worker from
+    # an earlier edit cannot overwrite newer diagnostics.
+    fail = (message) ->
+      if jobs.get(doc)?.worker is worker
+        stop doc
+        vscode.window.showErrorMessage message
+    timer = setTimeout (-> fail 'MambaScript check timed out. Try a smaller file.'), 10000
+    jobs.set doc, {worker, timer}
+    worker.once 'error', (error) -> fail error.message
+    worker.once 'message', (result) ->
+      return unless jobs.get(doc)?.worker is worker
+      stop doc
+      problems.set doc.uri, result.issues.map marker
+      if result.issues.length
+        vscode.commands.executeCommand 'workbench.actions.view.problems'
+      otherwise if preview
+        page = waitForIt vscode.workspace.openTextDocument {content: result.output, language: 'javascript'}
+        vscode.window.showTextDocument page, vscode.ViewColumn.Beside
+      otherwise
+        vscode.window.setStatusBarMessage 'MambaScript • No errors in this file', 3000
+
+  context.subscriptions.push problems
+  context.subscriptions.push vscode.workspace.onDidChangeTextDocument (event) -> stop event.document if event.document.languageId is 'mamba'
+  context.subscriptions.push vscode.workspace.onDidCloseTextDocument (doc) -> stop doc if doc.languageId is 'mamba'
+  context.subscriptions.push vscode.commands.registerCommand 'mamba.checkFile', -> run no
+  context.subscriptions.push vscode.commands.registerCommand 'mamba.previewJS', -> run yes
+  context.subscriptions.push dispose: -> jobs.forEach (job, doc) -> stop doc
+  return
+
+share {activate}

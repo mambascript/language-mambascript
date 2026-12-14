@@ -2,19 +2,19 @@
   "name": "language-mambascript",
   "displayName": "MambaScript 2.0",
   "private": true,
-  "description": "MambaScript 2.0 syntax highlighting, indentation, and native-language snippets for VS Code.",
-  "version": "2.0.2-candidate-1",
+  "description": "Write MambaScript in VS Code with syntax highlighting, native snippets and runnable examples for types, loops and data.",
+  "version": "2.0.2",
   "author": {
     "name": "Arthur Bernier Jr"
   },
-  "publisher": "ArthurBernierJr",
+  "publisher": "arthurbernierjr",
   "repository": {
     "url": "https://github.com/mambascript/language-mambascript",
     "type": "git"
   },
   "license": "MIT",
   "engines": {
-    "vscode": "^1.75.0"
+    "vscode": "^1.90.0"
   },
   "categories": [
     "Programming Languages",
@@ -51,12 +51,37 @@
         "language": "mamba",
         "path": "./snippets/language-mambascript.json"
       }
-    ]
+    ],
+    "commands": [
+      {
+        "command": "mamba.checkFile",
+        "title": "MambaScript: Check Current File"
+      },
+      {
+        "command": "mamba.previewJS",
+        "title": "MambaScript: Preview Generated JavaScript"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "mamba.checkFile",
+          "when": "editorLangId == mamba",
+          "group": "mamba"
+        },
+        {
+          "command": "mamba.previewJS",
+          "when": "editorLangId == mamba",
+          "group": "mamba"
+        }
+      ]
+    }
   },
   "devDependencies": {
     "@vscode/vsce": "4.1.1",
     "vscode-oniguruma": "2.0.1",
-    "vscode-textmate": "9.4.1"
+    "vscode-textmate": "9.4.1",
+    "mambascript": "2.0.2"
   },
   "homepage": "https://mambascript.org",
   "bugs": {
@@ -72,12 +97,17 @@
     "test": "node test/extension.test.cjs",
     "test:compiler": "node test/compiler-check.cjs",
     "package": "vsce package --no-dependencies",
-    "vscode:prepublish": "npm test"
+    "vscode:prepublish": "npm run build && npm test && npm run test:compiler && mamba --strict test/worker.mamba",
+    "build": "mamba -c --cjs --strict src/*.mamba -o dist && mamba --strict bundle.mamba"
   },
   "overrides": {
     "@vscode/vsce": {
       "minimatch": "11.0.10"
     }
   },
-  "icon": "snippets/icon.png"
+  "icon": "snippets/icon.png",
+  "main": "./dist/extension.js",
+  "activationEvents": [
+    "onLanguage:mamba"
+  ]
 }

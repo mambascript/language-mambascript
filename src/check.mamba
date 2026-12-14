@@ -1,0 +1,20 @@
+# One compiler per request keeps diagnostics independent across files.
+# No user module is loaded. Only generated text crosses back to VS Code.
+grab {workerData, parentPort} from 'node:worker_threads'
+grab compiler from './compiler/lib/light-module'
+
+# inspect compiles a buffer in strict mode. Example    An unmatched
+# parenthesis yields MS1023 and a range instead of an editor crash.
+inspect = (source, filename) ->
+  attempt
+    output = compiler.cs2js source, {filename, bare: yes, typeCheck: 'error'}
+    {output, issues: compiler.reporter.toJSON {file: filename}}
+  onFail error
+    if error.diagnostic exists
+      issues = [compiler.Diagnostics.toJSON error.diagnostic]
+    otherwise
+      issues = compiler.reporter.toJSON {file: filename}
+    panic error unless issues.length
+    {issues}
+
+parentPort.postMessage inspect workerData.source, workerData.filename
