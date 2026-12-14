@@ -25,7 +25,7 @@ function scopes(line, word) {
 function has(line, word, scope) { assert.ok(scopes(line, word).includes(scope), `${word}: ${scopes(line, word).join(', ')}`); }
 test('manifest contributes existing declarative assets and the 2.0 release', () => {
   const manifest = read('package.json');
-  assert.equal(manifest.version, '2.0.0');
+  assert.equal(manifest.version, '2.0.2-candidate-1');
   assert.equal(manifest.main, undefined);
   assert.equal(manifest.contributes.languages[0].id, 'mamba');
   for (const file of [manifest.contributes.languages[0].configuration, manifest.contributes.grammars[0].path, manifest.contributes.snippets[0].path]) assert.ok(fs.existsSync(path.join(root, file)));

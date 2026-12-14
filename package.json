@@ -1,8 +1,9 @@
 {
   "name": "language-mambascript",
   "displayName": "MambaScript 2.0",
+  "private": true,
   "description": "MambaScript 2.0 syntax highlighting, indentation, and native-language snippets for VS Code.",
-  "version": "2.0.0",
+  "version": "2.0.2-candidate-1",
   "author": {
     "name": "Arthur Bernier Jr"
   },

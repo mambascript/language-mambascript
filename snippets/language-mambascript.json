@@ -1,51 +1,51 @@
 {
   "Array Comprehension": {
     "prefix": "fora",
-    "body": "forEvery ${1:name} in ${2:array}\n  ${0:# body...}"
+    "body": "forEvery ${1:name} in ${2:array}\n  ${0:nothing}"
   },
   "Function (bound)": {
     "prefix": "bfun",
-    "body": "(${1:args}) =>\n  ${0:# body...}"
+    "body": "(${1:args}) =>\n  ${0:nothing}"
   },
   "Class": {
     "prefix": "cla",
-    "body": "blueprint ${1:ClassName}${2: inheritsFrom ${3:Ancestor}}\n\n  ${4:constructor: (${5:args}) ->\n    ${6:# body...}}\n  $7"
+    "body": "blueprint ${1:ClassName}${2: inheritsFrom ${3:Ancestor}}\n\n  ${4:constructor: (${5:args}) ->\n    ${6:nothing}}\n  $7"
   },
   "Blueprint": {
     "prefix": "blu",
-    "body": "blueprint ${1:ClassName}${2: inheritsFrom ${3:Ancestor}}\n\n  ${4:constructor: (${5:args}) ->\n    ${6:# body...}}\n  $7"
+    "body": "blueprint ${1:ClassName}${2: inheritsFrom ${3:Ancestor}}\n\n  ${4:constructor: (${5:args}) ->\n    ${6:nothing}}\n  $7"
   },
   "Else if": {
     "prefix": "elif",
-    "body": "otherwise if ${1:condition}\n  ${0:# body...}"
+    "body": "otherwise if ${1:condition}\n  ${0:nothing}"
   },
   "Function": {
     "prefix": "fun",
-    "body": "(${1:args}) ->\n  ${0:# body...}\n\n"
+    "body": "(${1:args}) ->\n  ${0:nothing}\n\n"
   },
   "If .. Else": {
     "prefix": "ife",
-    "body": "if ${1:condition}\n  ${2:# body...}\notherwise\n  ${3:# body...}"
+    "body": "if ${1:condition}\n  ${2:nothing}\notherwise\n  ${3:nothing}"
   },
   "If": {
     "prefix": "if",
-    "body": "if ${1:condition}\n  ${0:# body...}"
+    "body": "if ${1:condition}\n  ${0:nothing}"
   },
   "Object comprehension": {
     "prefix": "foro",
-    "body": "forEvery ${1:key}, ${2:value} of ${3:Object}\n  ${0:# body...}"
+    "body": "forEvery ${1:key}, ${2:value} of ${3:Object}\n  ${0:nothing}"
   },
   "Range comprehension (exclusive)": {
     "prefix": "forrex",
-    "body": "forEvery ${1:name} in [${2:start}...${3:finish}]${4: by ${5:step}}\n  ${0:# body...}"
+    "body": "forEvery ${1:name} in [${2:start}...${3:finish}]${4: by ${5:step}}\n  ${0:nothing}"
   },
   "Range comprehension (inclusive)": {
     "prefix": "forr",
-    "body": "forEvery ${1:name} in [${2:start}..${3:finish}]${4: by ${5:step}}\n  ${0:# body...}"
+    "body": "forEvery ${1:name} in [${2:start}..${3:finish}]${4: by ${5:step}}\n  ${0:nothing}"
   },
   "Switch": {
     "prefix": "swi",
-    "body": "consider ${1:object}\n  when ${2:value}\n    ${0:# body...}"
+    "body": "consider ${1:object}\n  when ${2:value}\n    ${0:nothing}"
   },
   "Ternary If": {
     "prefix": "ifte",
@@ -53,7 +53,7 @@
   },
   "Try .. Catch": {
     "prefix": "try",
-    "body": "attempt\n  $1\nonFail ${2:error}\n  $3"
+    "body": "attempt\n  ${1:work()}\nonFail ${2:err}\n  ${3:complain err.message}"
   },
   "Unless": {
     "prefix": "unl",
@@ -65,15 +65,15 @@
   },
   "log": {
     "prefix": "log",
-    "body": "present $0"
+    "body": "present ${1:message}"
   },
   "warn": {
     "prefix": "warn",
-    "body": "complain $0"
+    "body": "complain ${1:message}"
   },
   "error": {
     "prefix": "error",
-    "body": "console.error $0"
+    "body": "complain ${1:err.message}"
   },
   "require": {
     "prefix": "req",
@@ -85,27 +85,27 @@
   },
   "It block": {
     "prefix": "i",
-    "body": "it \"$1\", ->\n  $2"
+    "body": "it \"${1:description}\", ->\n  ${2:nothing}"
   },
   "Before each": {
     "prefix": "be",
-    "body": "beforeEach ->\n  $1"
+    "body": "beforeEach ->\n  ${1:nothing}"
   },
   "After each": {
     "prefix": "af",
-    "body": "afterEach ->\n  $1"
+    "body": "afterEach ->\n  ${1:nothing}"
   },
   "Expectation": {
     "prefix": "ex",
-    "body": "expect($1).to$2"
+    "body": "expect(${1:value}).${2:toBe} ${3:expected}"
   },
   "Range array": {
     "prefix": "ra",
-    "body": "[[$1, $2], [$3, $4]]"
+    "body": "[[${1:1}, ${2:2}], [${3:3}, ${4:4}]]"
   },
   "Point array": {
     "prefix": "pt",
-    "body": "[$1, $2]"
+    "body": "[${1:1}, ${2:2}]"
   },
   "Key-value pair": {
     "prefix": ":",
@@ -117,7 +117,7 @@
   },
   "Attempt / onFail / regardless": {
     "prefix": "att",
-    "body": "attempt\n  ${1:# body...}\nonFail ${2:err}\n  ${3:# handle...}\nregardless\n  ${0:# cleanup...}"
+    "body": "attempt\n  ${1:nothing}\nonFail ${2:err}\n  ${3:nothing}\nregardless\n  ${0:nothing}"
   },
   "Grab (import)": {
     "prefix": "grab",
@@ -137,7 +137,7 @@
   },
   "Consider (switch)": {
     "prefix": "consider",
-    "body": "consider ${1:value}\n  when ${2:matchValue} then ${3:# ...}\n  otherwise ${0:# ...}"
+    "body": "consider ${1:value}\n  when ${2:matchValue} then ${3:nothing}\n  otherwise ${0:nothing}"
   },
   "Panic (throw)": {
     "prefix": "panic",
@@ -149,7 +149,7 @@
   },
   "Interpolated Code": {
     "prefix": "#",
-    "body": "#{$1}$2",
+    "body": "#{${1:value}}$0",
     "description": "Insert inside a double-quoted string; interpolation is not valid in a comment."
   }
 }

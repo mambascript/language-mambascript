@@ -27,19 +27,15 @@ function expand(source) {
   }
   return parse();
 }
+// contextualize only supplies syntax surrounding the editor selection.
+// Example    The interpolation expansion sits inside a quoted string.
+// No test may replace the words, punctuation or defaults the user inserts.
 function contextualize(name, body) {
-  let code = expand(body);
-  if (['log', 'warn', 'error'].includes(name)) code += '"message"';
-  if (name === 'Else if') code = 'if yes\n  1\n' + code;
-  if (name === 'Key-value pair') code = 'record =\n  ' + code;
-  if (name === 'Interpolated Code') code = 'text = "' + code.replace('#{}', '#{1}') + '"';
-  if (name === 'Expectation') code = 'expect(1).toBe 1';
-  if (name === 'Range array') code = '[[1, 2], [3, 4]]';
-  if (name === 'Point array') code = '[1, 2]';
-  code = code.replace(/^(\s*)# (?:body|handle|cleanup)\.\.\.$/gm, '$1nothing')
-    .replace(/then # \.\.\./g, 'then nothing').replace(/otherwise # \.\.\./g, 'otherwise nothing');
-  if (['Try .. Catch', 'It block', 'Before each', 'After each'].includes(name)) code = code.replace(/^(  )$/gm, '$1nothing');
-  if (name === 'Share (export)') code = 'name = 1\n' + code;
+  const code = expand(body);
+  if (name === 'Else if') return 'if yes\n  1\n' + code;
+  if (name === 'Key-value pair') return 'record =\n  ' + code;
+  if (name === 'Interpolated Code') return 'text = "' + code + '"';
+  if (name === 'Share (export)') return 'name = 1\n' + code;
   return code;
 }
 module.exports = {expand, contextualize};
