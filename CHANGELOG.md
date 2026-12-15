@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.0.3
+
+- Bundle the published MambaScript 2.0.3 compiler for diagnostics and JavaScript previews.
+
 ## 2.0.2
 
 - Check the active buffer and preview JavaScript with the bundled compiler.

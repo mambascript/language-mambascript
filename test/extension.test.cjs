@@ -25,7 +25,7 @@ function scopes(line, word) {
 function has(line, word, scope) { assert.ok(scopes(line, word).includes(scope), `${word}: ${scopes(line, word).join(', ')}`); }
 test('manifest contributes existing declarative assets and the 2.0 release', () => {
   const manifest = read('package.json');
-  assert.equal(manifest.version, '2.0.2');
+  assert.equal(manifest.version, '2.0.3');
   assert.equal(manifest.publisher, 'arthurbernierjr');
   assert.equal(manifest.main, './dist/extension.js');
   assert.equal(manifest.contributes.languages[0].id, 'mamba');
