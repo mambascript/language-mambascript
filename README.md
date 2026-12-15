@@ -6,7 +6,7 @@ Write MambaScript in `.mamba` and `.kofu` files. This extension highlights types
 
 Open the Command Palette in a MambaScript file. Use **MambaScript: Check Current File** to see syntax and type errors in Problems. Select a row to jump to the code. Try assigning `'three'` to `count :: Number`, read the suggested fix, then change the value to `3` and check again.
 
-Use **MambaScript: Preview Generated JavaScript** to compare the current file with the JavaScript beside it. Both commands use the included 2.0.3 compiler, including unsaved edits. They check one file at a time and never execute your application. Run your project tests to verify imports and behavior.
+Use **MambaScript: Preview Generated JavaScript** to compare the current file with the JavaScript beside it. Both commands use the included 2.0.4 compiler, including unsaved edits. They check one file at a time and never execute your application. Run your project tests to verify imports and behavior.
 
 ## Try a filtered loop
 
@@ -23,7 +23,7 @@ printFood food forEvery food in foods when food isnt 'coffee'
 Save the file. In a terminal in the same folder with Node.js and npm installed, install the compiler locally and run the file.
 
 ```sh
-npm install --save-dev mambascript@2.0.3
+npm install --save-dev mambascript@2.0.4
 npx mamba --strict menu.mamba
 ```
 

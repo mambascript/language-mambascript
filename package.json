@@ -3,7 +3,7 @@
   "displayName": "MambaScript 2.0",
   "private": true,
   "description": "Write MambaScript in VS Code with syntax highlighting, native snippets and runnable examples for types, loops and data.",
-  "version": "2.0.3",
+  "version": "2.0.4",
   "author": {
     "name": "Arthur Bernier Jr"
   },
@@ -81,7 +81,7 @@
     "@vscode/vsce": "4.1.1",
     "vscode-oniguruma": "2.0.1",
     "vscode-textmate": "9.4.1",
-    "mambascript": "2.0.3"
+    "mambascript": "2.0.4"
   },
   "homepage": "https://mambascript.org",
   "bugs": {

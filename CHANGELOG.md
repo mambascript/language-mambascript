@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.0.4
+
+- Use MambaScript 2.0.4 for diagnostics and JavaScript previews. Snippets remain compatible with both parsers.
+
 ## 2.0.3
 
 - Bundle the published MambaScript 2.0.3 compiler for diagnostics and JavaScript previews.
